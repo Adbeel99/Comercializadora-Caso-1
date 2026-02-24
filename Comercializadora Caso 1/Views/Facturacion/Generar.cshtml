@@ -1,0 +1,43 @@
+﻿@page
+@model Comercializadora_Caso_1.Views.Facturacion.GenerarModel
+@{
+<h2>Generar Factura</h2>
+
+<form asp-action="Generar" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="NombreCliente">Nombre del Cliente:</label>
+        <input asp-for="NombreCliente" class="form-control" />
+        <span asp-validation-for="NombreCliente" class="text-danger"></span>
+    </div>
+
+    <h4>Detalle de Productos</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Detalles.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <select asp-for="@Model.Detalles[i].ProductoId" asp-items="Model.ProductosDisponibles" class="form-control">
+                            <option value="">Seleccione un producto</option>
+                        </select>
+                    </td>
+                    <td>
+                        <input asp-for="@Model.Detalles[i].Cantidad" class="form-control" min="0" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Generar Factura</button>
+    <a asp-action="Historial" class="btn btn-secondary">Cancelar</a>
+</form>
+}

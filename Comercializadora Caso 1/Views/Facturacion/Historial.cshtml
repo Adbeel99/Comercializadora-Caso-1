@@ -1,0 +1,43 @@
+﻿@page
+@model Comercializadora_Caso_1.Views.Facturacion.HistorialModel
+@{
+<h2>Historial de Facturas</h2>
+
+@if (!Model.Any())
+{
+    <p>No hay facturas generadas.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID Factura</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var factura in Model)
+            {
+                <tr>
+                    <td>@factura.Id</td>
+                    <td>@factura.NombreCliente</td>
+                    <td>@factura.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>₡@factura.Total.ToString("N2")</td>
+                    <td>
+                        <a asp-action="Descargar" asp-route-id="@factura.Id" class="btn btn-sm btn-primary">
+                            Descargar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Productos" class="btn btn-secondary">Ver Productos</a>
+<a asp-action="Generar" class="btn btn-success">Generar Nueva Factura</a>
+}
